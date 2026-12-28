@@ -179,6 +179,8 @@
 - Lotte Cinema theaters API: https://mcp.aka.page/api/lottecinema/theaters (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
 - Lotte Cinema movies API: https://mcp.aka.page/api/lottecinema/movies (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
 - Lotte Cinema seats API: https://mcp.aka.page/api/lottecinema/seats (2026-12 운영 종료, 로컬 CLI `daiso get` 의 같은 경로로 대체)
+- korean-cinema Dtryx (daiso 로컬 CLI `/api/dtryx/cinemas`, `/api/dtryx/movies`, `/api/dtryx/seats`): https://github.com/hmmhmmhm/daiso-mcp/blob/main/docs/dtryx.md
+- Dtryx 원본 API host (daiso 가 사용자 PC 에서 직접 호출): https://api.dtryx.com
 - Coupang Partners Open API HMAC signature documentation: https://developers.coupangcorp.com/hc/en-us/articles/360033461914-Creating-HMAC-Signature
 - 오늘의집 오늘의딜 공개 페이지: https://ohou.se/commerces/today_deals
 - 오늘의집 오늘의딜 canonical/OG URL: https://store.ohou.se/today_deals

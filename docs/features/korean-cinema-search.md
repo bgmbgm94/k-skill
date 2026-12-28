@@ -1,6 +1,6 @@
 # 영화관 검색 가이드
 
-원본 [`hmmhmmhm/daiso-mcp`](https://github.com/hmmhmmhm/daiso-mcp) 와 npm package [`daiso`](https://www.npmjs.com/package/daiso) 를 사용해 CGV, 메가박스, 롯데시네마의 영화관 검색, 상영작, 시간표, 잔여석 조회를 한다.
+원본 [`hmmhmmhm/daiso-mcp`](https://github.com/hmmhmmhm/daiso-mcp) 와 npm package [`daiso`](https://www.npmjs.com/package/daiso) 를 사용해 CGV, 메가박스, 롯데시네마, 디트릭스(독립·예술영화관)의 영화관 검색, 상영작, 시간표, 잔여석 조회를 한다.
 
 ## 원격 서버 종료와 로컬 실행
 
@@ -41,6 +41,24 @@ npx --yes daiso@2 get /api/lottecinema/seats --theaterId 1016 --playDate <YYYYMM
 
 `1351` 은 메가박스 코엑스, `1016` 은 롯데시네마 월드타워, `0013` 은 CGV 용산아이파크몰 예시다. `<위도>`·`<경도>` 는 `kakao-map` 스킬의 키워드 검색 결과 `documents[0].y`·`documents[0].x` 를 쓴다.
 
+## 디트릭스 (독립·예술영화관)
+
+디트릭스(Dtryx)는 씨네큐브, 아트하우스 모모, 라이카시네마, 서울영화센터, 아트나인 같은 독립·예술영화관과 지역 작은영화관이 쓰는 예매 플랫폼이다. 이 극장들은 3사 조회에 나오지 않으므로 예술영화관, 재개봉작, 기획전, 작은영화관을 찾을 때 쓴다. 키는 필요 없다.
+
+```bash
+npx --yes daiso@2 get /api/dtryx/cinemas --region 서울 --json
+npx --yes daiso@2 get /api/dtryx/cinemas --keyword 씨네큐브 --json
+npx --yes daiso@2 get /api/dtryx/movies --cinemaCode 000003 --json
+npx --yes daiso@2 get /api/dtryx/seats --cinemaCode 000003 --playDate <YYYYMMDD> --json
+npx --yes daiso@2 get /api/dtryx/seats --region 서울 --playDate <YYYYMMDD> --json
+```
+
+- 극장 목록은 디트릭스 원본에서 실시간으로 받아 온다(`source: live`). `000003` 은 씨네큐브광화문 예시다.
+- 극장은 `cinemaCode` 로 지정하고 `brandCode` 는 생략해도 된다.
+- 회차 응답 `showtimes[]` 의 `cinemaName`, `screenName`, `movieName`, `startTime`, `endTime`, `remainingSeats`, `totalSeats` 를 본다.
+- `--region` 이나 `--keyword` 로 여러 극장을 한 번에 조회할 수 있다. 한 번에 20곳까지, 회차는 `--limit`(기본 50)까지 돌려준다.
+- 조건 없이 회차를 조회하거나 조건에 맞는 극장이 20곳을 넘으면 `DTRYX_FILTER_REQUIRED` 로 거절되므로 범위를 좁힌다.
+
 ## 원본 저장소 clone fallback
 
 ```bash
@@ -57,7 +75,7 @@ node dist/bin.js get /api/lottecinema/seats --theaterId 1016 --playDate <YYYYMMD
 
 ## 입력값
 
-- 체인: CGV, 메가박스, 롯데시네마
+- 체인: CGV, 메가박스, 롯데시네마, 디트릭스(독립·예술영화관)
 - 지역 또는 지점: 강남, 코엑스, 월드타워 등
 - 영화명: 잔여석이나 시간표를 특정 영화로 좁힐 때 사용
 - 날짜: 사용자가 날짜를 말하면 그 날짜를 우선하고, 없으면 Asia/Seoul 기준 오늘을 `YYYYMMDD` 로 계산한다.
@@ -67,6 +85,7 @@ node dist/bin.js get /api/lottecinema/seats --theaterId 1016 --playDate <YYYYMMD
 | CGV | 공식 지점명 `keyword` 또는 `regionCode`, 선택 `limit` | `keyword` 또는 `theaterCode`, `playDate` | `keyword` 또는 `theaterCode`, `movieCode`, `playDate` | 필수로 명시 |
 | 메가박스 | `lat`·`lng` (키가 있으면 `keyword`), 선택 `limit` | `theaterId`, `playDate` | `theaterId`, `movieId`, `playDate` | 필수로 명시 |
 | 롯데시네마 | `lat`·`lng` (키가 있으면 `keyword`), 선택 `limit` | `theaterId`, `playDate` | `theaterId`, `movieId`, `playDate` | 필수로 명시 |
+| 디트릭스 | `region`, 극장명 `keyword`, 선택 `brandCode` | `cinemaCode` | `cinemaCode` 또는 `region`·`keyword`, `playDate` | 필수로 명시 |
 
 ## 사용 흐름
 
@@ -100,13 +119,15 @@ CGV endpoint가 `503 CGV_UPSTREAM_UNAVAILABLE`을 반환하면 CGV 공식 웹사
 - `서버 상태 확인 중 오류 발생: fetch failed` 는 전역 `daiso` 1.x 가 종료된 원격 서버로 요청한 것이다. `npx --yes daiso@2 ...` 로 실행한다.
 - 넓은 지역 키워드는 여러 지점을 섞을 수 있다.
 - 시간표와 잔여석은 빠르게 바뀔 수 있다.
-- CGV 는 `theaterCode`·`movieCode`, 메가박스·롯데시네마는 `theaterId`·`movieId` 를 쓴다. 이 값이 있으면 keyword보다 우선한다.
+- CGV 는 `theaterCode`·`movieCode`, 메가박스·롯데시네마는 `theaterId`·`movieId`, 디트릭스는 `cinemaCode` 를 쓴다. 이 값이 있으면 keyword보다 우선한다.
+- 디트릭스 `DTRYX_FILTER_REQUIRED` 는 회차 조회 범위가 없거나 너무 넓다는 뜻이다. `--cinemaCode`, `--region`, `--keyword` 로 좁힌다.
 
 ## 출처
 
 - 원본 repo: `https://github.com/hmmhmmhm/daiso-mcp`
 - npm package: `https://www.npmjs.com/package/daiso`
 - 로컬 전환 안내: `https://github.com/hmmhmmhm/daiso-mcp/blob/main/docs/local-cli-migration.md`
+- 디트릭스 조회 설명: `https://github.com/hmmhmmhm/daiso-mcp/blob/main/docs/dtryx.md`
 - 아래 `mcp.aka.page` 경로는 2026-12 운영 종료. 같은 경로를 로컬 CLI 의 `daiso get` 으로 호출한다.
 - CGV theaters API: `https://mcp.aka.page/api/cgv/theaters`
 - CGV movies API: `https://mcp.aka.page/api/cgv/movies`

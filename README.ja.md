@@ -220,7 +220,7 @@ k-skill がエージェントを**韓国のサービス**につなぐのに対�
 
 | できること | スキル名 | 説明 |
 | --- | --- | --- |
-| [映画館検索](docs/features/korean-cinema-search.md) | `korean-cinema-search` | CGV・メガボックス・ロッテシネマの映画館、上映作、時間表、残席照会です |
+| [映画館検索](docs/features/korean-cinema-search.md) | `korean-cinema-search` | CGV・メガボックス・ロッテシネマ・Dtryx(インディー・アート系映画館)の映画館、上映作、時間表、残席照会です |
 | [公演日程・残席照会](docs/features/ticket-availability.md) | `ticket-availability` | YES24・Interparkの公演の回別日程と等級別の残席数を、単一のHTTP呼び出しで照会します（照会専用、予約・決済なし） |
 | [KOPIS公演照会](docs/features/kopis-performance-search.md) | `kopis-performance-search` | KOPISの公演・施設一覧と詳細を照会します（プロキシ経由）。予約・決済は公式予約サイトで行います |
 | [宝くじ（로또）の当せん確認](docs/features/lotto-results.md) | `lotto-results` | ロトの最新回、特定の回、番号の照合です |

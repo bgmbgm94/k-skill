@@ -1773,6 +1773,35 @@ test("korean-cinema-search documents the keyless local daiso flow after the publ
   assert.doesNotMatch(quickstart, /--keyword 월드타워/);
 });
 
+test("korean-cinema-search documents Dtryx independent and art-house cinema lookups", () => {
+  const skill = read(path.join("korean-cinema-search", "SKILL.md"));
+  const featureDoc = read(path.join("docs", "features", "korean-cinema-search.md"));
+  const readme = read("README.md");
+  const sources = read(path.join("docs", "sources.md"));
+  const install = read(path.join("docs", "install.md"));
+  const quickstart = findSection(install, "### `korean-cinema-search` upstream CLI quickstart");
+
+  assert.match(skill, /^description: .*CGV.*메가박스.*롯데시네마.*디트릭스.*$/m);
+
+  for (const doc of [skill, featureDoc]) {
+    assert.match(doc, /디트릭스/);
+    assert.match(doc, /\/api\/dtryx\/cinemas --region 서울 --json/);
+    assert.match(doc, /\/api\/dtryx\/cinemas --keyword 씨네큐브 --json/);
+    assert.match(doc, /\/api\/dtryx\/movies --cinemaCode 000003 --json/);
+    assert.match(doc, /\/api\/dtryx\/seats --cinemaCode 000003 --playDate <YYYYMMDD> --json/);
+    assert.match(doc, /\/api\/dtryx\/seats --region 서울 --playDate <YYYYMMDD> --json/);
+    assert.match(doc, /cinemaCode/);
+    assert.match(doc, /DTRYX_FILTER_REQUIRED/);
+    assert.match(doc, /remainingSeats/);
+  }
+
+  assert.match(quickstart, /\/api\/dtryx\/seats --cinemaCode 000003 --playDate <YYYYMMDD> --json/);
+  assert.match(readme, /\| \[영화관 검색\]\(docs\/features\/korean-cinema-search\.md\) \|[^\n]*디트릭스/);
+  assert.match(sources, /https:\/\/api\.dtryx\.com/);
+  assert.match(sources, /https:\/\/github\.com\/hmmhmmhm\/daiso-mcp\/blob\/main\/docs\/dtryx\.md/);
+  assert.match(sources, /daiso[^\n]*\/api\/dtryx\/seats/);
+});
+
 test("olive-young-search documents the daiso remote retirement and the local HTTP 403 limit", () => {
   const skill = read(path.join("olive-young-search", "SKILL.md"));
   const featureDoc = read(path.join("docs", "features", "olive-young-search.md"));

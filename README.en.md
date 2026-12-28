@@ -219,7 +219,7 @@ We've divided a total of 137 skills into categories by area of Korean daily life
 
 | What it can do | Skill name | Description |
 | --- | --- | --- |
-| [Cinema search](docs/features/korean-cinema-search.md) | `korean-cinema-search` | CGV/Megabox/Lotte Cinema theaters, currently showing films, showtimes, and remaining seats |
+| [Cinema search](docs/features/korean-cinema-search.md) | `korean-cinema-search` | CGV/Megabox/Lotte Cinema/Dtryx (independent and art-house cinemas) theaters, currently showing films, showtimes, and remaining seats |
 | [Performance schedule & remaining seats lookup](docs/features/ticket-availability.md) | `ticket-availability` | Query per-session schedules and per-grade remaining seat counts for YES24/Interpark (인터파크) performances in a single HTTP call (lookup only, no booking or payment) |
 | [KOPIS performance lookup](docs/features/kopis-performance-search.md) | `kopis-performance-search` | KOPIS performance/facility list and detail lookup (via proxy). Booking/payment is at the official ticketing site |
 | [Lottery win check](docs/features/lotto-results.md) | `lotto-results` | Lottery latest draw, specific draw, and number matching |

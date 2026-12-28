@@ -220,7 +220,7 @@ npx -y @nomadamas/k-skill@0 update
 
 | 能做的事 | 技能名称 | 说明 |
 | --- | --- | --- |
-| [影院搜索](docs/features/korean-cinema-search.md) | `korean-cinema-search` | CGV·Megabox (메가박스)·Lotte Cinema (롯데시네마) 影院、上映影片、时刻表、剩余座位查询 |
+| [影院搜索](docs/features/korean-cinema-search.md) | `korean-cinema-search` | CGV·Megabox (메가박스)·Lotte Cinema (롯데시네마)·Dtryx (独立·艺术影院) 影院、上映影片、时刻表、剩余座位查询 |
 | [演出日程·剩余座位查询](docs/features/ticket-availability.md) | `ticket-availability` | 通过单次 HTTP 调用查询 YES24·Interpark 演出的各场次日程与各等级剩余座位数（仅查询，不预订、不支付） |
 | [KOPIS 演出查询](docs/features/kopis-performance-search.md) | `kopis-performance-search` | KOPIS 演出·设施列表与详情查询（经由代理）。预订·支付请至官方售票处 |
 | [Lotto (로또) 中奖确认](docs/features/lotto-results.md) | `lotto-results` | Lotto 最新期、指定期、号码对照 |

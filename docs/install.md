@@ -282,7 +282,7 @@ node dist/bin.js get /api/oliveyoung/inventory --keyword 선크림 --storeKeywor
 - 기본 경로는 **MCP 서버 직접 설치가 아니라 CLI first** 다.
 - upstream 은 2026-12 에 공개 원격 서버(`https://mcp.aka.page`)의 운영을 종료했다. `daiso` 2.x 는 Node.js 22 이상에서 로컬로 실행하고, 전역 1.x 가 먼저 잡히지 않도록 `daiso@2` 로 버전을 고정한다.
 - 가장 빠른 smoke test 는 `npx --yes daiso@2 health`
-- CGV, 메가박스, 롯데시네마의 영화관, 상영작, 시간표, 잔여석 조회를 다룬다.
+- CGV, 메가박스, 롯데시네마, 디트릭스(독립·예술영화관)의 영화관, 상영작, 시간표, 잔여석 조회를 다룬다.
 - 키 없이 지명 키워드를 좌표로 바꿀 수 없으므로 메가박스·롯데시네마는 `kakao-map` 스킬로 구한 좌표(`--lat --lng`)나 `--theaterId` 로, CGV 는 공식 지점명이나 `--regionCode` 목록의 `--theaterCode` 로 조회한다. 카카오 키가 있으면 `daiso setup kakao` 로 키워드 검색을 쓸 수 있다.
 - 날짜가 있는 요청은 Asia/Seoul 기준 `YYYYMMDD` 로 바꿔 `--playDate <YYYYMMDD>` 를 명시한다.
 - 예매와 결제는 자동화하지 않는다.
@@ -298,6 +298,8 @@ npx --yes daiso@2 get /api/megabox/theaters --lat <위도> --lng <경도> --limi
 npx --yes daiso@2 get /api/megabox/seats --theaterId 1351 --playDate <YYYYMMDD> --limit 10 --json
 npx --yes daiso@2 get /api/lottecinema/theaters --lat <위도> --lng <경도> --limit 5 --json
 npx --yes daiso@2 get /api/lottecinema/seats --theaterId 1016 --playDate <YYYYMMDD> --limit 10 --json
+npx --yes daiso@2 get /api/dtryx/cinemas --region 서울 --json
+npx --yes daiso@2 get /api/dtryx/seats --cinemaCode 000003 --playDate <YYYYMMDD> --json
 ```
 
 clone fallback 예시:

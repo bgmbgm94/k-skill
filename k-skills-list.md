@@ -138,7 +138,7 @@
 - **hankookilbo-news** — 한국일보 공식 MCP로 헤드라인·인기·섹션별 기사
 - **geeknews-search** — 긱뉴스 RSS/Atom 게시물 조회·검색·상세
 - **daishin-report-search** — 대신증권 리포트 미러에서 최신 리포트 목록·원문
-- **korean-cinema-search** — CGV·메가박스·롯데시네마 상영작·시간표·잔여석
+- **korean-cinema-search** — CGV·메가박스·롯데시네마·디트릭스 상영작·시간표·잔여석
 - **kopis-performance-search** — KOPIS 공연 목록·상세·공연시설 조회
 - **ticket-availability** — YES24·인터파크 공연 일정·등급별 잔여석 (조회 전용)
 - **library-book-search** — 한국 도서관 도서·소장정보 검색 (Data4Library)
